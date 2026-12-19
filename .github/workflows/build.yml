@@ -16,6 +16,7 @@ jobs:
         run: |
           mkdir -p work
           unzip -o HyperOS2-iOS-AppLibrary-KSU.zip -d work
+          sed -i 's/EdgeOverlayService.restart(this)/EdgeOverlayService.restart(this@SettingsActivity)/g' work/HyperOS2-iOS-AppLibrary-KSU/app/src/main/java/com/hyperos/iosapplibrary/ui/SettingsActivity.kt
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
